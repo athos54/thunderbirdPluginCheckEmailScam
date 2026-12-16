@@ -48,27 +48,21 @@ Plugin de Thunderbird que utiliza ChatGPT para analizar emails y detectar spam, 
    ```bash
    ./package.sh
    ```
-   O manualmente:
-   ```bash
-   zip -r email-spam-checker.xpi * -x "*.git*" "README.md"
-   ```
 
 2. **Instala en Thunderbird**:
    - Abre el menú **hamburguesa (☰)** → **Complementos y temas**
    - Haz clic en el icono de **engranaje ⚙️**
    - Selecciona **"Instalar complemento desde archivo"**
-   - Selecciona el archivo `email-spam-checker.xpi`
+   - Selecciona el archivo `email-spam-checker-v1.4.0.xpi`
    - Confirma la instalación
 
 ## Configuración
 
 1. Después de instalar el plugin, haz clic en el icono del plugin o ve a **Configuración** desde el popup
 2. Introduce tu **API key de OpenAI** (comienza con `sk-`)
-3. Selecciona el **modelo** que deseas usar:
-   - **GPT-4o**: Recomendado para análisis forense completo con búsqueda en internet
-   - **GPT-4o Mini**: Más rápido y económico para análisis básicos
-   - **GPT-4.1**: Alternativa de alta calidad
-   - **GPT-4.1 Mini**: Alternativa rápida y económica
+3. Pulsa **Comprobar conexión** en General. En **Modelos**, busca por nombre y selecciona con el ratón o con las flechas y Enter. Puedes elegir modelos distintos para análisis y traducción. Guarda los cambios.
+
+El catálogo se actualiza al abrir las preferencias si han pasado 24 horas desde la última consulta. También puedes pulsar **Actualizar modelos**. La lista es orientativa si no hay conexión. El catálogo no garantiza compatibilidad con cada endpoint. Se usa Chat Completions salvo para las variantes Pro de GPT, o1 y o3 que se envían a Responses. No se realizan búsquedas en internet.
 
 4. El **prompt por defecto** incluye análisis profesional de:
    - Cabeceras forenses (SPF/DKIM/DMARC, Received, From/Reply-To)
@@ -165,9 +159,7 @@ thunderbirdPluginCheckEmailScam/
 
 Este plugin utiliza la API de OpenAI, que tiene coste por uso:
 
-- **GPT-4o Mini**: ~$0.00015 por email (económico)
-- **GPT-4o**: ~$0.0025 por email
-- **GPT-4 Turbo**: ~$0.01 por email
+El coste depende del modelo y de los tokens de entrada y salida. Consulta https://openai.com/api/pricing/
 
 Los costes exactos dependen del tamaño del email. Consulta los [precios actuales de OpenAI](https://openai.com/pricing).
 
@@ -193,14 +185,7 @@ Este es el comportamiento normal - las extensiones temporales se eliminan autom�
 **Opción A: Recargar manualmente (desarrollo rápido)**
 - Cada vez que abras Thunderbird: Menu → Complementos → Depurar complementos → Cargar complemento temporal
 
-**Opción B: Instalar permanentemente sin firma (recomendado para desarrollo)**
-1. Abre `about:config` en Thunderbird (Menu → Settings → Config Editor)
-2. Busca y modifica estas preferencias:
-   - `xpinstall.signatures.required` → `false`
-   - `extensions.experiments.enabled` → `true`
-3. Empaqueta la extensión: `./package.sh`
-4. Instala el XPI: Menu → Complementos → Instalar complemento desde archivo
-5. Ahora persistirá entre reinicios (solo reinstala cuando hagas cambios)
+**Opción B** Instala el XPI generado por `./package.sh` desde el menú de complementos. Para actualizar, instala encima de la versión anterior sin eliminarla.
 
 **Opción C: Usar web-ext (desarrollo avanzado)**
 ```bash

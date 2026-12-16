@@ -5,7 +5,7 @@
 
 ARCHIVOS PARA COMPARTIR:
 ------------------------
-1. email-spam-checker.xpi  (34 KB) - El plugin
+1. email-spam-checker-v1.4.0.xpi - El plugin
 2. INSTRUCCIONES_INSTALACION.md   - Guía completa paso a paso
 
 
@@ -14,7 +14,7 @@ INSTALACIÓN RÁPIDA:
 1. Abre Thunderbird
 2. Ve a: Menú ☰ → Complementos y temas
 3. Click en el engranaje ⚙️ → "Instalar complemento desde archivo"
-4. Selecciona: email-spam-checker.xpi
+4. Selecciona: email-spam-checker-v1.4.0.xpi
 5. Confirma la instalación
 
 
@@ -55,10 +55,7 @@ QUÉ ANALIZA:
 
 COSTE:
 ------
-GPT-4o Mini: ~$0.00015 por email (recomendado)
-GPT-4o: ~$0.0025 por email (más preciso)
-
-Con $5 → ~33,000 emails (GPT-4o Mini)
+El coste depende del modelo y de los tokens de entrada y salida. Consulta https://openai.com/api/pricing/
 
 
 SOPORTE:

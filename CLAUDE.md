@@ -11,9 +11,6 @@ Thunderbird extension (WebExtension API) that analyzes emails using OpenAI's Cha
 ```bash
 # Package the extension as XPI for distribution
 ./package.sh
-
-# Manual packaging (alternative)
-zip -r email-spam-checker.xpi manifest.json background.js popup.html popup.js options.html options.js result.html result.js marked.min.js icons/ -x "*.git*" "README.md"
 ```
 
 ## Development Setup

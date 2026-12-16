@@ -19,6 +19,7 @@ fi
 # Crear el archivo XPI (es básicamente un archivo ZIP)
 zip -r "$OUTPUT" \
     manifest.json \
+    defaults.js \
     background.js \
     popup.html \
     popup.js \

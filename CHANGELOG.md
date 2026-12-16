@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 1.4.0 - 2026-12-16
+
+- Configuración por pestañas con búsqueda, lista compacta y catálogo local de 24 horas.
+- Selección independiente de modelos recientes y versiones fechadas.
+- Una lectura por operación, avisos de truncamiento y reintento manual.
+- Enlaces inactivos y credenciales excluidas de los metadatos de resultados.
+
 ## 1.3.0 - 2026-08-12
 
 ### Corregido

@@ -2,7 +2,7 @@
 
 ## 📦 Archivo para compartir
 
-El archivo **`email-spam-checker.xpi`** es el plugin listo para instalar en Thunderbird.
+El archivo **`email-spam-checker-v1.4.0.xpi`** es el plugin listo para instalar en Thunderbird.
 
 **Tamaño**: ~40 KB
 **Compatible con**: Thunderbird 102 o superior
@@ -12,7 +12,7 @@ El archivo **`email-spam-checker.xpi`** es el plugin listo para instalar en Thun
 ## 🚀 Instalación paso a paso
 
 ### 1. Obtener el archivo
-- Descarga el archivo `email-spam-checker.xpi`
+- Descarga el archivo `email-spam-checker-v1.4.0.xpi`
 - O recíbelo por email/USB/nube
 
 ### 2. Abrir Thunderbird
@@ -31,7 +31,7 @@ El archivo **`email-spam-checker.xpi`** es el plugin listo para instalar en Thun
 ### 4. Instalar el complemento
 1. En la página de complementos, haz clic en el icono de **engranaje ⚙️** (arriba a la derecha)
 2. Selecciona **"Instalar complemento desde archivo"**
-3. Navega hasta donde guardaste `email-spam-checker.xpi`
+3. Navega hasta donde guardaste `email-spam-checker-v1.4.0.xpi`
 4. Selecciona el archivo y haz clic en **Abrir**
 5. Confirma la instalación cuando Thunderbird lo pida
 
@@ -142,7 +142,7 @@ Homoglyphs:
 - Caracteres sospechosos encontrados
 
 Información del dominio:
-- Resultados de búsquedas en internet
+- Evidencias del correo sin consultas externas
 
 Qué haría yo ahora:
 1. Acción recomendada 1
@@ -156,13 +156,7 @@ Qué haría yo ahora:
 
 El plugin usa la API de OpenAI, que tiene coste por uso:
 
-| Modelo | Coste por email | Recomendación |
-|--------|----------------|---------------|
-| GPT-4o Mini | ~$0.00015 | ⭐ Recomendado - Económico y preciso |
-| GPT-4o | ~$0.0025 | Para análisis profundos |
-| GPT-4 Turbo | ~$0.01 | Muy detallado (más caro) |
-
-**Ejemplo**: Con $5 USD y GPT-4o Mini puedes analizar ~33,000 emails.
+El coste depende del modelo y de los tokens de entrada y salida. Consulta https://openai.com/api/pricing/
 
 **Precios actualizados**: https://openai.com/pricing
 
@@ -251,10 +245,7 @@ Para actualizar a una versión nueva:
 
 1. Recibe el nuevo archivo `.xpi`
 2. Ve a `about:addons`
-3. Busca "Email Spam Checker"
-4. Click en el menú **⋮** → **Eliminar**
-5. Instala el nuevo `.xpi` siguiendo los pasos de arriba
-6. Tu configuración (API key) se mantendrá guardada
+3. Usa el engranaje y elige Instalar complemento desde archivo. Selecciona el XPI nuevo sin eliminar la versión anterior para conservar tus preferencias.
 
 ---
 

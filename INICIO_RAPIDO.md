@@ -35,7 +35,7 @@
    - Abre el menú **hamburguesa (☰)** → **Complementos y temas**
    - Haz clic en el icono de **engranaje ⚙️**
    - Selecciona **"Instalar complemento desde archivo"**
-   - Selecciona el archivo `email-spam-checker.xpi`
+   - Selecciona el archivo `email-spam-checker-v1.4.0.xpi`
    - Confirma la instalación
 
 ### 2. Obtener tu API Key de OpenAI
@@ -102,11 +102,7 @@ Proporciona evaluación de riesgo: BAJO/MEDIO/ALTO/CRÍTICO.
 
 ## Costes aproximados
 
-- GPT-4o Mini: ~$0.00015 por email (recomendado)
-- GPT-4o: ~$0.0025 por email
-- GPT-4 Turbo: ~$0.01 por email
-
-Con $5 USD de crédito y GPT-4o Mini puedes analizar aproximadamente 33,000 emails.
+El coste depende del modelo y de los tokens de entrada y salida. Consulta https://openai.com/api/pricing/
 
 ## Privacidad
 

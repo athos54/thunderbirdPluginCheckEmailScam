@@ -41,73 +41,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   try {
-    // Obtener configuración
-    const configResponse = await browser.runtime.sendMessage({
-      action: 'getConfig'
-    });
-
-    if (!configResponse.success) {
-      throw new Error('Error obteniendo configuración');
-    }
-
-    const config = configResponse.config;
-
-    // Obtener email (RAW para análisis, body para traducción)
-    let emailContent;
-    if (isCompose) {
-      // Estamos analizando un email en composición
-      if (isTranslate) {
-        const bodyResponse = await browser.runtime.sendMessage({
-          action: 'getComposeBody',
-          composeTabId: parseInt(composeTabId)
-        });
-        if (!bodyResponse.success) {
-          throw new Error('Error obteniendo email: ' + bodyResponse.error);
-        }
-        emailContent = bodyResponse.body;
-      } else {
-        const emailResponse = await browser.runtime.sendMessage({
-          action: 'getComposeRaw',
-          composeTabId: parseInt(composeTabId)
-        });
-        if (!emailResponse.success) {
-          throw new Error('Error obteniendo email: ' + emailResponse.error);
-        }
-        emailContent = emailResponse.rawEmail;
-      }
-    } else {
-      // Estamos analizando un email recibido
-      if (isTranslate) {
-        const bodyResponse = await browser.runtime.sendMessage({
-          action: 'getEmailBody',
-          messageId: parseInt(messageId)
-        });
-        if (!bodyResponse.success) {
-          throw new Error('Error obteniendo email: ' + bodyResponse.error);
-        }
-        emailContent = bodyResponse.body;
-      } else {
-        const emailResponse = await browser.runtime.sendMessage({
-          action: 'getEmailRaw',
-          messageId: parseInt(messageId)
-        });
-        if (!emailResponse.success) {
-          throw new Error('Error obteniendo email: ' + emailResponse.error);
-        }
-        emailContent = emailResponse.rawEmail;
-      }
-    }
-
-    // Mostrar metadata
-    document.getElementById('emailSize').textContent = formatBytes(new TextEncoder().encode(emailContent).length);
-    document.getElementById('modelUsed').textContent = isTranslate ? config.translateModel : config.model;
-    document.getElementById('analysisDate').textContent = new Date().toLocaleString('es-ES');
-
-    // Mostrar preview del email
-    if (!isTranslate) {
-      showEmailPreview(emailContent);
-    }
-
+    document.querySelectorAll('[data-close]').forEach(button => button.onclick = () => window.close());
+    document.getElementById('copy').onclick = copyToClipboard;
+    document.getElementById('print').onclick = () => window.print();
     // Iniciar análisis/traducción con streaming
     if (isCompose) {
       await analyzeWithStreaming(null, parseInt(composeTabId));
@@ -135,7 +71,11 @@ function showError(message) {
   loadingIndicator.style.display = 'none';
   analysisResult.style.display = 'none';
   errorIndicator.style.display = 'block';
-  errorIndicator.textContent = '❌ Error: ' + message;
+  errorIndicator.textContent = '❌ Error: ' + message + ' ';
+  const retry = document.createElement('button');
+  retry.textContent = 'Reintentar';
+  retry.onclick = () => location.reload();
+  errorIndicator.append(retry);
 }
 
 function renderSafeMarkdown(markdown) {
@@ -165,12 +105,8 @@ function renderSafeMarkdown(markdown) {
 
     if (element.tagName === 'A') {
       const href = element.getAttribute('href') || '';
-      if (!/^(https?:|mailto:)/i.test(href)) {
-        element.removeAttribute('href');
-      } else {
-        element.setAttribute('target', '_blank');
-        element.setAttribute('rel', 'noopener noreferrer');
-      }
+      const label = element.textContent;
+      element.replaceWith(document.createTextNode(href && href !== label ? label + ' (' + href + ')' : label));
     }
   });
 
@@ -219,7 +155,13 @@ async function analyzeWithStreaming(messageId, composeTabId) {
 
     port.onMessage.addListener((msg) => {
 
-      if (msg.type === 'chunk') {
+      if (msg.type === 'metadata') {
+        document.getElementById('emailSize').textContent = formatBytes(msg.bytes);
+        document.getElementById('modelUsed').textContent = msg.model;
+        document.getElementById('analysisDate').textContent = new Date().toLocaleString('es-ES');
+        if (msg.preview) showEmailPreview(msg.preview);
+        document.getElementById('partial').hidden = !msg.truncated;
+      } else if (msg.type === 'chunk') {
         // Mostrar chunk en tiempo real
         showAnalysisChunk(msg.content);
       } else if (msg.type === 'done') {
